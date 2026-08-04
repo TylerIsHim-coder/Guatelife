@@ -239,12 +239,34 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 /* ---------- Trust strip ---------- */
 .trust-logo {
   color: #0F172A;
-  opacity: 0.4;
-  filter: grayscale(1);
-  transition: opacity 0.3s ease;
+  opacity: 1;
+  white-space: nowrap;
 }
-.trust-logo:hover { opacity: 0.85; }
-.trust-strip .wordmark { filter: none; }
+
+/* ---------- Trust marquee ---------- */
+.trust-marquee {
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.trust-track {
+  display: flex;
+  width: max-content;
+  animation: trust-marquee-scroll 32s linear infinite;
+}
+.trust-marquee:hover .trust-track { animation-play-state: paused; }
+.trust-track .trust-strip { flex-shrink: 0; margin-right: 2.5rem; }
+@media (min-width: 640px) { .trust-track .trust-strip { margin-right: 3.5rem; } }
+
+@keyframes trust-marquee-scroll {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-track { animation: none; }
+}
 
 /* ---------- Misc bits ---------- */
 .dot { height: 7px; width: 7px; border-radius: 9999px; display: inline-block; }
